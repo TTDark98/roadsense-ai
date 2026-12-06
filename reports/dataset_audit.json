@@ -1,0 +1,471 @@
+{
+  "generated_at_utc": "2026-12-06T12:30:21.373472+00:00",
+  "source": {
+    "raw": "/home/tt/Desktop/AIML/data/raw/RDD2022_India",
+    "format": "yolo",
+    "archive": "/home/tt/Desktop/AIML/data/raw/RDD2022_India.zip",
+    "archive_sha256": "dc78c7203aa5631c5b6a9ebcee0b0009d545a0664064692df77bbb86d54dfab3",
+    "countries": [
+      "India"
+    ],
+    "split": "train",
+    "annotation_files": 5368,
+    "missing_images": [],
+    "unparsable": [],
+    "invalid_lines": 0,
+    "class_names": {
+      "0": "D00_longitudinal_crack",
+      "1": "D10_transverse_crack",
+      "2": "D20_alligator_crack",
+      "3": "D40_pothole"
+    },
+    "data_yaml": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/data.yaml"
+  },
+  "sample": {
+    "max_images": 20,
+    "seed": 42,
+    "split_fractions": {
+      "train": 0.6,
+      "val": 0.2,
+      "test": 0.2
+    },
+    "requested_per_class": {
+      "D00": 5,
+      "D10": 5,
+      "D20": 5,
+      "D40": 5
+    },
+    "selection_rule": "class-balanced; rare classes selected first; splits per class"
+  },
+  "class_order": [
+    "D00",
+    "D10",
+    "D20",
+    "D40"
+  ],
+  "totals": {
+    "annotation_files": 5368,
+    "paired_images": 5368,
+    "negative_images": 3166,
+    "selected_images": 20,
+    "missing_images": 0,
+    "unparsable": 0,
+    "invalid_boxes": 0,
+    "clipped_boxes": 0,
+    "excluded_labels": {},
+    "instances": {
+      "D00": 1103,
+      "D10": 50,
+      "D20": 1428,
+      "D40": 969
+    },
+    "dimension_mismatches": []
+  },
+  "splits": {
+    "train": {
+      "images": 12,
+      "instances": {
+        "D00": 8,
+        "D10": 3,
+        "D20": 6,
+        "D40": 4
+      },
+      "images_with_class": {
+        "D00": 5,
+        "D10": 3,
+        "D20": 6,
+        "D40": 3
+      }
+    },
+    "val": {
+      "images": 4,
+      "instances": {
+        "D00": 2,
+        "D10": 1,
+        "D20": 3,
+        "D40": 1
+      },
+      "images_with_class": {
+        "D00": 1,
+        "D10": 1,
+        "D20": 2,
+        "D40": 1
+      }
+    },
+    "test": {
+      "images": 4,
+      "instances": {
+        "D00": 2,
+        "D10": 1,
+        "D20": 3,
+        "D40": 1
+      },
+      "images_with_class": {
+        "D00": 2,
+        "D10": 1,
+        "D20": 2,
+        "D40": 1
+      }
+    }
+  },
+  "selected": [
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_001495.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_001495.jpg",
+      "output_image": "images/train/India_001495.jpg",
+      "split": "train",
+      "target_class": "D10",
+      "classes": [
+        "D00",
+        "D10",
+        "D20"
+      ],
+      "instances": {
+        "D00": 1,
+        "D10": 1,
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_000589.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_000589.jpg",
+      "output_image": "images/train/India_000589.jpg",
+      "split": "train",
+      "target_class": "D10",
+      "classes": [
+        "D10"
+      ],
+      "instances": {
+        "D10": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_001566.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_001566.jpg",
+      "output_image": "images/test/India_001566.jpg",
+      "split": "test",
+      "target_class": "D10",
+      "classes": [
+        "D00",
+        "D10",
+        "D20"
+      ],
+      "instances": {
+        "D00": 1,
+        "D10": 1,
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_006967.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_006967.jpg",
+      "output_image": "images/val/India_006967.jpg",
+      "split": "val",
+      "target_class": "D10",
+      "classes": [
+        "D10",
+        "D20"
+      ],
+      "instances": {
+        "D10": 1,
+        "D20": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_007637.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_007637.jpg",
+      "output_image": "images/train/India_007637.jpg",
+      "split": "train",
+      "target_class": "D10",
+      "classes": [
+        "D10"
+      ],
+      "instances": {
+        "D10": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_009634.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_009634.jpg",
+      "output_image": "images/train/India_009634.jpg",
+      "split": "train",
+      "target_class": "D40",
+      "classes": [
+        "D40"
+      ],
+      "instances": {
+        "D40": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_003883.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_003883.jpg",
+      "output_image": "images/train/India_003883.jpg",
+      "split": "train",
+      "target_class": "D40",
+      "classes": [
+        "D20",
+        "D40"
+      ],
+      "instances": {
+        "D20": 1,
+        "D40": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_001549.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_001549.jpg",
+      "output_image": "images/test/India_001549.jpg",
+      "split": "test",
+      "target_class": "D40",
+      "classes": [
+        "D40"
+      ],
+      "instances": {
+        "D40": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_008274.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_008274.jpg",
+      "output_image": "images/val/India_008274.jpg",
+      "split": "val",
+      "target_class": "D40",
+      "classes": [
+        "D40"
+      ],
+      "instances": {
+        "D40": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_000421.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_000421.jpg",
+      "output_image": "images/train/India_000421.jpg",
+      "split": "train",
+      "target_class": "D40",
+      "classes": [
+        "D20",
+        "D40"
+      ],
+      "instances": {
+        "D20": 1,
+        "D40": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_006654.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_006654.jpg",
+      "output_image": "images/train/India_006654.jpg",
+      "split": "train",
+      "target_class": "D20",
+      "classes": [
+        "D20"
+      ],
+      "instances": {
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_005824.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_005824.jpg",
+      "output_image": "images/train/India_005824.jpg",
+      "split": "train",
+      "target_class": "D20",
+      "classes": [
+        "D20"
+      ],
+      "instances": {
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_009392.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_009392.jpg",
+      "output_image": "images/val/India_009392.jpg",
+      "split": "val",
+      "target_class": "D20",
+      "classes": [
+        "D20"
+      ],
+      "instances": {
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_003409.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_003409.jpg",
+      "output_image": "images/test/India_003409.jpg",
+      "split": "test",
+      "target_class": "D20",
+      "classes": [
+        "D20"
+      ],
+      "instances": {
+        "D20": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_009434.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_009434.jpg",
+      "output_image": "images/train/India_009434.jpg",
+      "split": "train",
+      "target_class": "D20",
+      "classes": [
+        "D00",
+        "D20"
+      ],
+      "instances": {
+        "D00": 2,
+        "D20": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_008649.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_008649.jpg",
+      "output_image": "images/train/India_008649.jpg",
+      "split": "train",
+      "target_class": "D00",
+      "classes": [
+        "D00"
+      ],
+      "instances": {
+        "D00": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_007558.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_007558.jpg",
+      "output_image": "images/train/India_007558.jpg",
+      "split": "train",
+      "target_class": "D00",
+      "classes": [
+        "D00"
+      ],
+      "instances": {
+        "D00": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_009161.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_009161.jpg",
+      "output_image": "images/val/India_009161.jpg",
+      "split": "val",
+      "target_class": "D00",
+      "classes": [
+        "D00"
+      ],
+      "instances": {
+        "D00": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_002924.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_002924.jpg",
+      "output_image": "images/test/India_002924.jpg",
+      "split": "test",
+      "target_class": "D00",
+      "classes": [
+        "D00"
+      ],
+      "instances": {
+        "D00": 1
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    },
+    {
+      "source_annotation": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/labels/India_005917.txt",
+      "source_image": "/home/tt/Desktop/AIML/data/raw/RDD2022_India/train/images/India_005917.jpg",
+      "output_image": "images/train/India_005917.jpg",
+      "split": "train",
+      "target_class": "D00",
+      "classes": [
+        "D00"
+      ],
+      "instances": {
+        "D00": 2
+      },
+      "image_size": [
+        720,
+        720
+      ]
+    }
+  ],
+  "missing_image_examples": [],
+  "unparsable_examples": []
+}

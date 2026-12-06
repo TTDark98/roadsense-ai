@@ -1,0 +1,6 @@
+ultralytics==8.4.228
+streamlit>=1.38,<2
+pandas>=2.2,<4
+Pillow>=10,<13
+opencv-python-headless>=4.10,<5
+PyYAML>=6,<7

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.streamlit/secrets.toml
+data/**
+!data/.gitkeep
+runs/
+reports/*.csv
+reports/*.json
+!reports/dataset_audit.json
+!reports/india_tiny_metrics.json
+reports/project_report.md
+*.pt

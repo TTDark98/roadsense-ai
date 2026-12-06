@@ -1,0 +1,42 @@
+{
+  "name": "india_tiny",
+  "weights": "/home/tt/Desktop/AIML/runs/detect/roadsense_india_tiny/weights/best.pt",
+  "dataset": "/home/tt/Desktop/AIML/data/rdd2022/rdd2022.yaml",
+  "split": "test",
+  "imgsz": 416,
+  "device": "cpu",
+  "evaluated_at_utc": "2026-12-06T12:33:07.757207+00:00",
+  "precision": 0.12122474379470165,
+  "recall": 0.4583333333333333,
+  "map50": 0.28830640327955315,
+  "map50_95": 0.14467840761073686,
+  "per_class": {
+    "D00": {
+      "precision": 0.0428761851424136,
+      "recall": 0.5,
+      "map50": 0.09405940594059402,
+      "map50_95": 0.04405940594059406
+    },
+    "D10": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "map50": 0.0,
+      "map50_95": 0.0
+    },
+    "D20": {
+      "precision": 0.07621643518192465,
+      "recall": 0.3333333333333333,
+      "map50": 0.05916620717761849,
+      "map50_95": 0.034654224502353385
+    },
+    "D40": {
+      "precision": 0.36580635485446833,
+      "recall": 1.0,
+      "map50": 1.0,
+      "map50_95": 0.5
+    }
+  },
+  "inference_ms_per_image": 22.582752750167856,
+  "preprocess_ms_per_image": 0.36893500146106817,
+  "postprocess_ms_per_image": 2.515993248380255
+}

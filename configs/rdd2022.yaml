@@ -1,0 +1,13 @@
+# Defaults consumed by scripts/train.py. The dataset YAML is generated locally.
+# These settings target the tiny India-only prototype, not a benchmark run.
+data: data/rdd2022/rdd2022.yaml
+epochs: 100
+imgsz: 416
+batch: 4
+seed: 42
+workers: 2
+patience: 30
+freeze: 10
+cache: ram
+project: runs/detect
+device: cpu
