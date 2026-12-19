@@ -32,7 +32,7 @@ st.caption(
 
 weights_path = st.sidebar.text_input("Model weights", value=DEFAULT_WEIGHTS)
 confidence = st.sidebar.slider(
-    "Confidence threshold", min_value=0.05, max_value=0.95, value=0.10, step=0.05
+    "Confidence threshold", min_value=0.05, max_value=0.95, value=0.25, step=0.05
 )
 st.sidebar.caption(
     "This checkpoint was trained on 12 images, so predictions are a pipeline demo, "
@@ -86,6 +86,11 @@ def show_detections(result, image, model) -> None:
             }
         )
     rows.sort(key=lambda row: row["Confidence"], reverse=True)
+    if rows[0]["Confidence"] < 0.30:
+        st.warning(
+            "Low-confidence guesses (below 0.30). On this 12-image model they are "
+            "often wrong; raise the slider to hide them."
+        )
     st.dataframe(rows, use_container_width=True, hide_index=True)
 
 
