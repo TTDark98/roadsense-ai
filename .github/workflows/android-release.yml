@@ -1,0 +1,80 @@
+name: Android APK Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.1)"
+        required: false
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Fetch ONNX model asset if missing
+        run: |
+          if [ ! -f android/app/src/main/assets/pothole.onnx ]; then
+            mkdir -p android/app/src/main/assets
+            LATEST_URL=$(gh release view --repo "${{ github.repository }}" --json assets -q '.assets[] | select(.name=="pothole.onnx") | .url' || true)
+            if [ -n "$LATEST_URL" ]; then
+              curl -L -o android/app/src/main/assets/pothole.onnx "$LATEST_URL"
+            else
+              echo "No pothole.onnx release asset yet; skipping CI APK build."
+              exit 0
+            fi
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Decode signing keystore
+        if: ${{ secrets.SIGNING_KEY_BASE64 != '' }}
+        run: |
+          mkdir -p android/keystore
+          echo "${{ secrets.SIGNING_KEY_BASE64 }}" | base64 --decode > android/keystore/roadsense-release.jks
+          cat <<EOF > android/keystore/keystore.properties
+          storeFile=keystore/roadsense-release.jks
+          storePassword=${{ secrets.STORE_PASSWORD }}
+          keyAlias=${{ secrets.KEY_ALIAS }}
+          keyPassword=${{ secrets.KEY_PASSWORD }}
+          EOF
+
+      - name: Build APK
+        if: hashFiles('android/app/src/main/assets/pothole.onnx') != ''
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          if [ -f keystore/keystore.properties ]; then
+            ./gradlew :app:assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk ../roadsense-pothole.apk
+          else
+            ./gradlew :app:assembleDebug --no-daemon
+          fi
+
+      - name: Publish signed release APK from CI
+        if: ${{ secrets.SIGNING_KEY_BASE64 != '' && (startsWith(github.ref, 'refs/tags/v') || inputs.tag != '') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.tag != '' && inputs.tag || github.ref_name }}
+        run: |
+          if ! gh release view "$TAG_NAME" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG_NAME" roadsense-pothole.apk android/app/src/main/assets/pothole.onnx \
+              --repo "${{ github.repository }}" \
+              --title "RoadSense Pothole $TAG_NAME" \
+              --notes "Automated Android APK release for $TAG_NAME."
+          fi

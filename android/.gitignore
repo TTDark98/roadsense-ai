@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+app/src/main/assets/*.onnx
+keystore/
+logo_raw.png
+*.apk

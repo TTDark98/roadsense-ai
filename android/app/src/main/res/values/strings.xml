@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">RoadSense AI</string>
+    <string name="permission_needed">Camera access is required to scan the road and detect potholes in real time.</string>
+    <string name="grant_permission">Enable Camera</string>
+    <string name="pothole_alert">POTHOLE AHEAD</string>
+    <string name="road_clear">ROAD CLEAR</string>
+</resources>
