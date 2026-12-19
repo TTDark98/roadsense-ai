@@ -127,8 +127,15 @@ streamlit run app.py
 ```
 
 Upload a road image or a short clip. The app shows boxes, class names, and
-confidence, and lets you download the annotated PNG. Video previews the first
-30 frames; there is no MP4 export in this prototype.
+confidence, and lets you download the annotated PNG. If you have no image handy,
+open **"No image handy? Run one of the four test images"** and click
+**Run this sample**. The default confidence is 0.10 because the 12-image model
+is weak; raise it for fewer, stronger boxes. Video previews the first 30 frames;
+there is no MP4 export in this prototype.
+
+The public repo does not include the trained weights. A fresh clone must train
+first; otherwise the app stops with the exact missing path and the training
+command.
 
 ## Results
 
