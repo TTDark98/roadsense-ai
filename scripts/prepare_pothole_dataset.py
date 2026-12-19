@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a single-class (pothole / D40) YOLO dataset from RDD2022 India + optional extra close-up pothole data."""
+"""Build a single-class (pothole / D40) YOLO dataset from RDD2022 India + extra YOLO pothole datasets."""
 
 from __future__ import annotations
 
@@ -19,9 +19,17 @@ IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, default=Path("data/raw"))
-    parser.add_argument("--extra", type=Path, default=Path("data/raw_pothole_hf/pothole.v1i.yolov4pytorch"))
+    parser.add_argument(
+        "--extra",
+        nargs="*",
+        type=Path,
+        default=[
+            Path("data/raw_pothole_hf/pothole.v1i.yolov4pytorch"),
+            Path("data/raw_mwpd/MWPD"),
+        ],
+    )
     parser.add_argument("--output", type=Path, default=Path("data/pothole"))
-    parser.add_argument("--neg-ratio", type=float, default=0.20, help="Negative-to-positive ratio in train")
+    parser.add_argument("--neg-ratio", type=float, default=0.11, help="Negative-to-positive ratio in train")
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -68,7 +76,7 @@ def collect_rdd_split(
 
 
 def collect_extra_split(extra: Path, split: str) -> list[tuple[Path, list[str]]]:
-    """Collect single-class YOLO pothole pairs from an extra close-up pothole dataset."""
+    """Collect single-class YOLO pothole pairs from an extra pothole dataset."""
     images_dir = extra / split / "images"
     labels_dir = extra / split / "labels"
     if not images_dir.is_dir() or not labels_dir.is_dir():
@@ -119,7 +127,7 @@ def write_split(output: Path, split: str, items: list[tuple[Path, list[str]]]) -
 def main() -> None:
     args = parse_args()
     raw = args.raw.expanduser().resolve()
-    extra = args.extra.expanduser().resolve() if args.extra else None
+    extras = [p.expanduser().resolve() for p in (args.extra or []) if p.expanduser().is_dir()]
     output = args.output.expanduser().resolve()
     rng = random.Random(args.seed)
 
@@ -130,7 +138,10 @@ def main() -> None:
     for split in ("train", "val", "test"):
         positives, crack_negs, clean_negs = collect_rdd_split(raw, split)
         extra_split = "valid" if split == "val" else split
-        extra_items = collect_extra_split(extra, extra_split) if extra and extra.is_dir() else []
+        extra_items: list[tuple[Path, list[str]]] = []
+        if split != "test":
+            for extra_dir in extras:
+                extra_items.extend(collect_extra_split(extra_dir, extra_split))
 
         if split == "train":
             all_pos = positives + extra_items
@@ -147,7 +158,7 @@ def main() -> None:
             all_pos = positives + extra_items
             rng.shuffle(crack_negs)
             rng.shuffle(clean_negs)
-            picked_negs = crack_negs[: len(all_pos) // 2] + clean_negs[: len(all_pos) // 2]
+            picked_negs = crack_negs[:100] + clean_negs[:100]
             selected = all_pos + picked_negs
             pos_count = len(all_pos)
         else:
@@ -158,7 +169,7 @@ def main() -> None:
         summary[split] = {
             "images": n_imgs,
             "pothole_images": pos_count,
-            "extra_closeup_images": len(extra_items) if split != "test" else 0,
+            "extra_images": len(extra_items),
             "negative_images": n_imgs - pos_count,
             "pothole_instances": n_boxes,
         }
@@ -175,7 +186,7 @@ def main() -> None:
     audit = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": str(raw),
-        "extra": str(extra) if extra and extra.is_dir() else None,
+        "extras": [str(p) for p in extras],
         "seed": args.seed,
         "neg_ratio": args.neg_ratio,
         "splits": summary,
