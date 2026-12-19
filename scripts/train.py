@@ -13,6 +13,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="Pretrained YOLO checkpoint, e.g. yolo11n.pt")
     parser.add_argument("--name", required=True, help="Unique run name")
+    parser.add_argument("--data", default=cfg["data"], help="Dataset YAML (default from config)")
     parser.add_argument("--epochs", type=int, default=cfg["epochs"])
     parser.add_argument("--imgsz", type=int, default=cfg["imgsz"])
     parser.add_argument("--batch", type=int, default=cfg["batch"])
@@ -21,7 +22,7 @@ def main() -> None:
     parser.add_argument("--device", default=cfg["device"], help="auto, cpu, 0, or another CUDA device")
     args = parser.parse_args()
 
-    dataset = project_path(cfg["data"])
+    dataset = project_path(args.data)
     if not dataset.is_file():
         parser.error(f"Dataset config not found at {dataset}; prepare the dataset first")
     model = YOLO(args.model)

@@ -16,9 +16,10 @@ def main() -> None:
     parser.add_argument("--weights", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--split", choices=("val", "test"), default="val")
+    parser.add_argument("--data", default=cfg["data"], help="Dataset YAML (default from config)")
     parser.add_argument("--device", default=cfg["device"])
     args = parser.parse_args()
-    dataset_path = project_path(cfg["data"])
+    dataset_path = project_path(args.data)
     if not dataset_path.is_file():
         parser.error(f"Dataset config not found: {dataset_path}")
     model = YOLO(args.weights)

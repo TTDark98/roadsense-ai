@@ -107,6 +107,34 @@ python scripts/train.py --model yolo11n.pt --name roadsense_india_tiny \
   --imgsz 320 --epochs 50
 ```
 
+### Train on more images later
+
+The 20-image model is too weak for real detections. With the full India mirror
+already extracted, build and train a larger sample without changing code:
+
+```bash
+python scripts/prepare_dataset.py \
+  --raw data/raw/RDD2022_India \
+  --archive data/raw/RDD2022_India.zip \
+  --countries India \
+  --max-images 150 \
+  --seed 42 \
+  --output data/rdd2022_150
+
+python scripts/train.py --model yolo11n.pt --name roadsense_india_150 \
+  --data data/rdd2022_150/rdd2022.yaml
+
+python scripts/evaluate.py \
+  --weights runs/detect/roadsense_india_150/weights/best.pt \
+  --data data/rdd2022_150/rdd2022.yaml \
+  --name india_150 --split test
+```
+
+Then set the app's **Model weights** field to
+`runs/detect/roadsense_india_150/weights/best.pt`. This writes
+`reports/dataset_audit.json` for the larger set; the committed audit describes
+the 20-image prototype.
+
 ## 5. Evaluate once on test
 
 ```bash
