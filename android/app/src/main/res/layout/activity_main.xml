@@ -238,7 +238,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Sensitivity • 30%"
+                android:text="Sensitivity • 35%"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -290,8 +290,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:stepSize="0.05"
-            android:value="0.30"
-            android:valueFrom="0.15"
+            android:value="0.35"
+            android:valueFrom="0.20"
             android:valueTo="0.85"
             app:thumbColor="@color/accent_amber"
             app:trackColorActive="@color/accent_amber" />

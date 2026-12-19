@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
     private var toneGenerator: ToneGenerator? = null
 
     @Volatile
-    private var confThreshold: Float = 0.30f
+    private var confThreshold: Float = 0.35f
 
     @Volatile
     private var isPaused: Boolean = false
@@ -157,9 +157,9 @@ class MainActivity : AppCompatActivity() {
             updatePresetHighlight(value)
         }
 
-        binding.btnSensitive.setOnClickListener { binding.confSlider.value = 0.20f }
-        binding.btnBalanced.setOnClickListener { binding.confSlider.value = 0.30f }
-        binding.btnStrict.setOnClickListener { binding.confSlider.value = 0.45f }
+        binding.btnSensitive.setOnClickListener { binding.confSlider.value = 0.25f }
+        binding.btnBalanced.setOnClickListener { binding.confSlider.value = 0.35f }
+        binding.btnStrict.setOnClickListener { binding.confSlider.value = 0.50f }
 
         binding.btnPause.setOnClickListener {
             isPaused = !isPaused
@@ -217,9 +217,9 @@ class MainActivity : AppCompatActivity() {
     private fun updatePresetHighlight(value: Float) {
         val activeColor = ContextCompat.getColor(this, R.color.accent_amber)
         val dimColor = ContextCompat.getColor(this, R.color.text_secondary)
-        binding.btnSensitive.setTextColor(if (value <= 0.22f) activeColor else dimColor)
-        binding.btnBalanced.setTextColor(if (value in 0.27f..0.33f) activeColor else dimColor)
-        binding.btnStrict.setTextColor(if (value >= 0.43f) activeColor else dimColor)
+        binding.btnSensitive.setTextColor(if (value <= 0.27f) activeColor else dimColor)
+        binding.btnBalanced.setTextColor(if (value in 0.32f..0.38f) activeColor else dimColor)
+        binding.btnStrict.setTextColor(if (value >= 0.48f) activeColor else dimColor)
     }
 
     private fun initDetectorAsync() {

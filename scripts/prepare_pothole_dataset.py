@@ -29,7 +29,8 @@ def parse_args() -> argparse.Namespace:
         ],
     )
     parser.add_argument("--output", type=Path, default=Path("data/pothole"))
-    parser.add_argument("--neg-ratio", type=float, default=0.11, help="Negative-to-positive ratio in train")
+    parser.add_argument("--neg-ratio", type=float, default=0.11, help="RDD road negative-to-positive ratio in train")
+    parser.add_argument("--coco-neg", type=Path, default=Path("data/raw_neg_coco"))
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -127,6 +128,7 @@ def write_split(output: Path, split: str, items: list[tuple[Path, list[str]]]) -
 def main() -> None:
     args = parse_args()
     raw = args.raw.expanduser().resolve()
+    coco_neg = args.coco_neg.expanduser().resolve() if args.coco_neg else None
     extras = [p.expanduser().resolve() for p in (args.extra or []) if p.expanduser().is_dir()]
     output = args.output.expanduser().resolve()
     rng = random.Random(args.seed)
@@ -143,6 +145,16 @@ def main() -> None:
             for extra_dir in extras:
                 extra_items.extend(collect_extra_split(extra_dir, extra_split))
 
+        coco_items: list[tuple[Path, list[str]]] = []
+        if coco_neg and split != "test":
+            coco_dir = coco_neg / split / "images"
+            if coco_dir.is_dir():
+                coco_items = [
+                    (p, [])
+                    for p in sorted(coco_dir.iterdir())
+                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES
+                ]
+
         if split == "train":
             all_pos = positives + extra_items
             neg_target = int(round(len(all_pos) * args.neg_ratio))
@@ -151,7 +163,7 @@ def main() -> None:
             rng.shuffle(clean_negs)
             picked_cracks = crack_negs[:half]
             picked_clean = clean_negs[: neg_target - len(picked_cracks)]
-            selected = all_pos + picked_cracks + picked_clean
+            selected = all_pos + picked_cracks + picked_clean + coco_items
             rng.shuffle(selected)
             pos_count = len(all_pos)
         elif split == "val":
@@ -159,7 +171,7 @@ def main() -> None:
             rng.shuffle(crack_negs)
             rng.shuffle(clean_negs)
             picked_negs = crack_negs[:100] + clean_negs[:100]
-            selected = all_pos + picked_negs
+            selected = all_pos + picked_negs + coco_items
             pos_count = len(all_pos)
         else:
             selected = positives + crack_negs + clean_negs
